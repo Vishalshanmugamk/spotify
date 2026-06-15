@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotify - Web Player: Music for everyone</title>
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="https://www.spotify.com/favicon.ico">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <!-- Logo -->
+      <div class="logo-container">
+        <svg class="spotify-logo" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.565.387-.86.207-2.377-1.454-5.37-1.783-8.894-.982-.336.075-.668-.135-.744-.47-.077-.337.135-.669.47-.745 3.848-.877 7.14-.5 9.822 1.143.294.18.385.565.206.86zm1.225-2.72c-.227.367-.707.487-1.074.26-2.72-1.672-6.87-2.157-10.076-1.182-.413.125-.85-.107-.975-.52-.125-.413.107-.85.52-.975 3.66-1.11 8.225-.563 11.365 1.367.367.227.487.707.26 1.074zm.107-2.847C14.528 8.84 8.945 8.653 5.717 9.633a1.002 1.002 0 0 1-1.185-.77 1.002 1.002 0 0 1 .77-1.185c3.704-1.123 9.878-.91 13.784 1.412a1 1 0 1 1-1.026 1.718l-.01.001z"/>
+        </svg>
+        <span class="logo-text">Spotify</span>
+      </div>
+
+      <!-- Main Navigation -->
+      <nav class="nav-menu">
+        <a href="#" class="nav-item active" id="nav-home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Home</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-search-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Search</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-library">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
+          <span>Your Library</span>
+        </a>
+      </nav>
+
+      <!-- Playlists section -->
+      <div class="playlists-container">
+        <div class="playlists-header">
+          <span>Playlists</span>
+          <button class="create-playlist-btn" id="create-playlist-btn" title="Create Playlist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="playlist-icon"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+        <div class="playlists-list" id="playlists-list">
+          <div class="playlist-item active-playlist" id="playlist-liked">
+            <div class="playlist-heart-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="sidebar-heart"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <div class="playlist-info">
+              <span class="playlist-name">Liked Songs</span>
+              <span class="playlist-count" id="liked-count-text">0 songs</span>
+            </div>
+          </div>
+          <!-- Dynamically added playlists go here -->
+        </div>
+      </div>
+
+      <!-- Current Song Small Card for Sidebar (collapsible) -->
+      <div class="sidebar-footer-card" id="sidebar-current-card" style="display: none;">
+        <img src="" alt="Album Cover" class="sidebar-album-art" id="sidebar-art">
+        <div class="sidebar-song-details">
+          <span class="sidebar-song-title" id="sidebar-title">Song Title</span>
+          <span class="sidebar-song-artist" id="sidebar-artist">Artist Name</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      <!-- Glassmorphic Top Header -->
+      <header class="main-header">
+        <div class="header-left">
+          <div class="nav-arrows">
+            <button class="arrow-btn" title="Back">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="arrow-icon"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button class="arrow-btn" title="Forward">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="arrow-icon"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+          
+          <!-- Modern Search Bar -->
+          <div class="search-bar-container" id="search-container">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-input-icon"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="search-input" placeholder="What do you want to listen to?" autocomplete="off">
+            <button class="clear-search-btn" id="clear-search" style="display: none;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="clear-icon"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="install-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="install-icon"><circle cx="12" cy="12" r="10"/><path d="m12 8 4 4H8zm0 4v4"/></svg>
+            <span>Install App</span>
+          </button>
+          <div class="profile-badge">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80" alt="Avatar" class="avatar">
+            <span class="username">Vishal</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Main Viewport -->
+      <div class="viewport-content" id="viewport-content">
+        
+        <!-- Ambient Glowing Background (dynamically changes colors) -->
+        <div class="ambient-glow" id="ambient-glow"></div>
+
+        <!-- Dashboard Hero Banner -->
+        <section class="hero-section" id="hero-banner">
+          <div class="hero-content">
+            <span class="badge">PLAYLIST</span>
+            <h1 class="hero-title" id="playlist-title-display">Liked Songs</h1>
+            <p class="hero-description" id="playlist-description-display">Your personal library of curated tracks and favorites.</p>
+            <div class="hero-meta">
+              <span class="meta-author">Vishal</span>
+              <span class="meta-separator">•</span>
+              <span class="meta-songs-count" id="hero-count-text">3 songs,</span>
+              <span class="meta-duration" id="hero-duration-text">about 12 min</span>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button class="hero-play-btn" id="hero-play-btn">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="play-svg"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- Dynamic Greeting Section (Good Morning / Afternoon / Evening) -->
+        <section class="dashboard-section">
+          <h2 class="section-title" id="greeting-text">Good Evening</h2>
+          <div class="quick-grid" id="quick-grid">
+            <!-- Dynamically populated quick cards -->
+          </div>
+        </section>
+
+        <!-- Featured Carousel Cards Grid -->
+        <section class="dashboard-section">
+          <div class="section-header-flex">
+            <h2 class="section-title">Featured Albums</h2>
+            <span class="see-all-link">Show all</span>
+          </div>
+          <div class="cards-grid" id="featured-grid">
+            <!-- Dynamically populated cards -->
+          </div>
+        </section>
+
+        <!-- Detailed Tracks Table List -->
+        <section class="dashboard-section tracks-section">
+          <div class="table-container">
+            <table class="tracks-table">
+              <thead>
+                <tr>
+                  <th class="col-num">#</th>
+                  <th class="col-title">Title</th>
+                  <th class="col-album">Album</th>
+                  <th class="col-date">Date Added</th>
+                  <th class="col-heart"></th>
+                  <th class="col-duration">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="clock-icon"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="tracks-tbody">
+                <!-- Dynamically populated table rows -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+        
+      </div>
+    </main>
+  </div>
+
+  <!-- Audio Player Bar (Fixed Bottom) -->
+  <footer class="player-bar">
+    
+    <!-- Player Left: Track Details -->
+    <div class="player-left">
+      <div class="active-track-art-wrapper">
+        <img src="assets/kuntry_boy.png" alt="Album Art" class="active-track-art" id="player-art">
+      </div>
+      <div class="active-track-info">
+        <span class="active-track-name" id="player-title">Song Title</span>
+        <span class="active-track-artist" id="player-artist">Artist Name</span>
+      </div>
+      <button class="player-like-btn" id="player-like-btn" title="Save to Liked Songs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="heart-outline"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor" class="heart-filled" style="display: none;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </button>
+      
+      <!-- Audio Visualizer dancing bars -->
+      <div class="mini-visualizer" id="mini-visualizer">
+        <div class="v-bar"></div>
+        <div class="v-bar"></div>
+        <div class="v-bar"></div>
+        <div class="v-bar"></div>
+      </div>
+    </div>
+
+    <!-- Player Center: Control buttons and Timeline progress bar -->
+    <div class="player-center">
+      <div class="playback-controls">
+        <button class="control-btn" id="btn-shuffle" title="Shuffle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        </button>
+        <button class="control-btn" id="btn-prev" title="Previous">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="svg-icon"><polygon points="19 20 9 12 19 4 19 20"/><rect x="5" y="4" width="2" height="16"/></svg>
+        </button>
+        <button class="play-pause-btn" id="btn-play-pause" title="Play">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="play-icon"><path d="M8 5v14l11-7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" class="pause-icon" style="display: none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <button class="control-btn" id="btn-next" title="Next">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="svg-icon"><polygon points="5 4 15 12 5 20 5 4"/><rect x="17" y="4" width="2" height="16"/></svg>
+        </button>
+        <button class="control-btn" id="btn-repeat" title="Repeat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        </button>
+      </div>
+      
+      <div class="progress-container">
+        <span class="time-text" id="time-current">0:00</span>
+        <div class="slider-wrapper" id="progress-bar-wrapper">
+          <div class="slider-track">
+            <div class="slider-fill" id="progress-fill"></div>
+            <div class="slider-thumb" id="progress-thumb"></div>
+          </div>
+          <input type="range" id="progress-slider" min="0" max="100" value="0" step="0.1">
+        </div>
+        <span class="time-text" id="time-duration">0:00</span>
+      </div>
+    </div>
+
+    <!-- Player Right: Volume and auxiliary features -->
+    <div class="player-right">
+      <!-- Equalizer Visualizer Toggle button -->
+      <button class="control-btn" id="btn-visualizer-toggle" title="Lyrics / Visualizer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M12 20v-8m0 0V4m0 8h8m-8 0H4"/></svg>
+      </button>
+      
+      <button class="control-btn" id="btn-queue" title="Queue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      </button>
+      
+      <div class="volume-container">
+        <button class="control-btn" id="btn-volume-mute" title="Mute">
+          <!-- Volume SVG variations -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="volume-icon volume-high"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="volume-icon volume-mute" style="display: none;"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+        <div class="slider-wrapper" id="volume-bar-wrapper">
+          <div class="slider-track">
+            <div class="slider-fill" id="volume-fill" style="width: 70%;"></div>
+            <div class="slider-thumb" id="volume-thumb" style="left: 70%;"></div>
+          </div>
+          <input type="range" id="volume-slider" min="0" max="100" value="70">
+        </div>
+      </div>
+      
+      <button class="control-btn" id="btn-fullscreen" title="Fullscreen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+    </div>
+
+  </footer>
+
+  <!-- Visualizer Overlay Panel -->
+  <div class="visualizer-overlay" id="visualizer-overlay" style="display: none;">
+    <button class="close-visualizer-btn" id="close-visualizer">&times;</button>
+    <div class="visualizer-container">
+      <div class="visualizer-track-info">
+        <img src="" alt="Album Cover" class="visualizer-album-art" id="vis-art">
+        <h2 id="vis-title">Song Title</h2>
+        <p id="vis-artist">Artist Name</p>
+      </div>
+      <!-- Equalizer Bars animation -->
+      <div class="visualizer-bars" id="visualizer-bars">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="app.js"></script>
+</body>
+</html>
